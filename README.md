@@ -1,10 +1,9 @@
 # HA-SDM630 (Modbus)
 [![Home Assistant](https://img.shields.io/badge/Home_Assistant-00A1DF?style=flat-square&logo=home-assistant&logoColor=white)](https://www.home-assistant.io)
-[![HACS](https://img.shields.io/badge/HACS-Default-41BDF5?style=flat-square)](https://hacs.xyz)
-[![HACS Action](https://img.shields.io/github/actions/workflow/status/partach/ha_sdm630/validate-hacs.yml?label=HACS%20Action&style=flat-square)](https://github.com/partach/ha_sdm630/actions)
+[![Marketplace](https://img.shields.io/badge/Marketplace-custom_repository-41BDF5?style=flat-square)](#installation)
+[![Validate](https://img.shields.io/github/actions/workflow/status/partach/ha_sdm630/validate-hacs.yml?label=Validate&style=flat-square)](https://github.com/partach/ha_sdm630/actions/workflows/validate-hacs.yml)
 [![Installs](https://img.shields.io/github/downloads/partach/ha_sdm630/total?color=28A745&label=Installs&style=flat-square)](https://github.com/partach/ha_sdm630/releases)
 [![License](https://img.shields.io/github/license/partach/ha_sdm630?color=ffca28&style=flat-square)](https://github.com/partach/ha_sdm630/blob/main/LICENSE)
-[![HACS validated](https://img.shields.io/badge/HACS-validated-41BDF5?style=flat-square)](https://github.com/hacs/integration)
 
 **UPDATE: I created the [protocol wizard](https://github.com/partach/protocol_wizard). It supports any Modbus device, also the SDM630**<br>
 
@@ -33,13 +32,32 @@ SDM630 home assistant integration for easy setup and use of the device (via Modb
 - Very easy and straight forward!
 
 ## Installation
-Options:
-1. Install via HACS (is coming in the near future)
-2. Install manually:
-   * The integration: In UI go to `HACS`--> `custom repositories` --> `Repo`: partach/ha_sdm630, `Type`: Integration
-   * After HA reboot (Needed for new integrations): choose 'add integration' (in devices and services) and choose `HA-SMD630` in the list.
-     
-Let the install config of the integration guide you as it asks you for the needed data.
+Requires Home Assistant 2025.1 or newer.
+
+### Marketplace (Home Assistant 2026.11 and newer)
+Since Home Assistant 2026.11, HACS is built into Home Assistant as the [Marketplace](https://www.home-assistant.io/integrations/marketplace/). HA-SDM630 isn't in the Marketplace catalog, so you add it from its link once:
+
+[![Open your Home Assistant instance and show HA-SDM630 in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=partach&repository=ha_sdm630&category=integration)
+
+Or step by step:
+1. Go to **Settings > Marketplace**.
+2. In the upper-right corner, select **Add from link**.
+3. Enter `partach/ha_sdm630` and select **Add**. The first time, the Marketplace asks you to connect GitHub; that connection only reads public information.
+4. Open **HA-SDM630** in the list and select **Install**. The setup dialog opens right away, no restart needed.
+
+Updates show up under **Settings > Updates**. After an update, restart Home Assistant; a repair reminds you and can do it for you.
+
+Already installed it through HACS? Then there is nothing to do: the update to 2026.11 moved it to the Marketplace, and it keeps getting updates.
+
+### HACS (Home Assistant 2026.10 and older)
+1. In HACS, open the three dots menu, choose **Custom repositories**, enter `partach/ha_sdm630` with type **Integration**, and download it.
+2. Restart Home Assistant.
+3. Go to **Settings > Devices & services > Add integration** and choose **HA-SDM630**.
+
+### Manual
+Copy the `custom_components/ha_sdm630` folder into the `custom_components` folder of your Home Assistant configuration, restart Home Assistant, and add **HA-SDM630** under **Settings > Devices & services**. Manual installs don't get update notifications.
+
+The setup dialog asks for the connection details; the screenshots below show what to expect.
 
 ## Configuration options
 <p align="center">
